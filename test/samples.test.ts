@@ -38,7 +38,7 @@ let runs = 0;
 function run(script: string, env: NodeJS.ProcessEnv): Promise<{ ok: boolean; out: string }> {
   const cwd = join(home, `run${runs++}`);
   mkdirSync(cwd);
-  return new Promise((done) => execFile("git", ["-c", `alias.run=!sh "${script.replaceAll("\\", "/")}"`, "run"], { cwd, env }, (e, out, err) => done({ ok: !e, out: out + err })));
+  return new Promise((done) => execFile("git", ["-c", `alias.run=!sh "${script.replaceAll("\\", "/")}"`, "run"], { cwd, env }, (e, out, err) => done({ ok: !e, out: out + err })).stdin!.end()); // pack-redundant reads it to the end
 }
 
 describe("samples", { concurrency: 4 }, () => {

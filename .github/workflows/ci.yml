@@ -24,6 +24,7 @@ jobs:
   # Git has a build switch for what 3.0 will do. This asks that Git about every rule that it has done.
   git3:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
