@@ -21,6 +21,26 @@ jobs:
       - run: npm run typecheck
       - run: npm test
 
+  # Git has a build switch for what 3.0 will do. This asks that Git about every rule that it has done.
+  git3:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: git/git
+          ref: dec13ab65fd1479d0d70a320aeac692fd289dcf2 # v2.98.0
+          path: git
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: make -C git -j4 WITH_BREAKING_CHANGES=YesPlease NO_CURL=1 NO_EXPAT=1 NO_OPENSSL=1 NO_GETTEXT=1 NO_TCLTK=1 NO_PERL=1
+      - run: npm ci
+      - run: node --test test/samples.test.ts
+        env:
+          GIT3: ${{ github.workspace }}/git/bin-wrappers
+
   nix:
     runs-on: ubuntu-latest
     steps:

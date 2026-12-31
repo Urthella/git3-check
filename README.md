@@ -62,9 +62,13 @@ repository that you already have. `git checkout` stays too.
 ## Is it right?
 
 Every rule but `needs-rust` has [two scripts](test/samples): one that Git 3.0 breaks, and the same one
-repaired. The tests check that only the first is reported. For the new defaults, they also run both with
-today's Git and the defaults of 3.0 switched on, and Git itself has to agree: the first works today and
-fails then, and the second works in both.
+repaired. The tests check that only the first is reported, and Git itself has to agree: the first works
+today and fails in 3.0, and the second works in both.
+
+"3.0" is Git 2.98 built with `WITH_BREAKING_CHANGES`, the switch with which the Git project tests 3.0. It still
+reads grafts, so that rule rests on the plan alone.
+CI builds it, and `GIT3=/path/to/git/bin-wrappers npm test` uses yours. Without it, the tests use today's
+Git with the new defaults switched on, which leaves out the rules about removals.
 
 ## Development
 
