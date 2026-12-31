@@ -1,0 +1,19 @@
+{
+  "name": "git3-check",
+  "version": "0.1.0",
+  "description": "Finds what Git 3.0 will break in your scripts, CI, code and .git folder, before it is released",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2"
+  }
+}
